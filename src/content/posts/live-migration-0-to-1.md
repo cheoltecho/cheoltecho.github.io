@@ -14,7 +14,7 @@ description: 프라이빗 클라우드의 VM 라이브 마이그레이션을 0�
 > "운영에서 믿고 쓰게" 만드는 것 사이의 간극에서, 다운타임·CPU 이기종·동시성/deadlock·관측성·이동 불가
 > 케이스를 하나씩 막았다. 이 글은 그 전체 여정의 지도이고, 깊은 이야기는 각각 따로 링크한다.
 
-프라이빗 클라우드 IaaS 제품 **[CloudiA](https://ia-cloud.gitbook.io/cloudia-manual)**의 VM
+프라이빗 클라우드 IaaS 제품 <strong>[CloudiA](https://ia-cloud.gitbook.io/cloudia-manual)</strong>의 VM
 **라이브 마이그레이션**을 0→1로 구현했다. "실행 중인 VM을 멈추지 않고 다른 물리 호스트로 옮긴다" —
 말은 한 줄이지만, 처음 동작하게 만드는 것과 운영에서 _믿고 쓸 수 있게_ 만드는 것 사이엔 큰 간극이 있었다.
 
@@ -38,7 +38,7 @@ target 네트워크 설정 → source 정리. 각 단계는 실패할 수 있고
 ### 1. 네트워크 다운타임 약 20s → 1–2s
 
 마이그레이션 직후 VM 네트워크가 약 20초 끊겼다. 원인은 cutover 이후 직렬로 실행되던 방화벽 체인 생성.
-그 idempotent한 작업을 마이그레이션 시작 _전_으로 옮기는 것만으로 1–2초로 줄였다.
+그 idempotent한 작업을 마이그레이션 시작 <em>전</em>으로 옮기는 것만으로 1–2초로 줄였다.
 → **[다운타임을 1–2초로 줄인 과정](/posts/live-migration-downtime/)** (deep-dive)
 
 ### 2. CPU 이기종 호환성 — 런타임 실패를 사전 차단
