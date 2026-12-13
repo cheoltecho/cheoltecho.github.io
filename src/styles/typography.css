@@ -4,6 +4,35 @@
   /* ===== Override default Tailwind Typography styles ===== */
   .app-prose {
     @apply prose;
+    font-size: 1.0625rem; /* 17px — 한글 본문 가독성 */
+    line-height: 1.85;
+    letter-spacing: -0.01em;
+    word-break: keep-all; /* 한글 어절 단위 줄바꿈 */
+    overflow-wrap: break-word;
+
+    p,
+    li {
+      line-height: 1.85;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      letter-spacing: -0.02em;
+      line-height: 1.4;
+    }
+
+    code,
+    pre {
+      font-family: var(--font-mono);
+      letter-spacing: 0;
+      word-break: normal;
+    }
+
+    :not(pre) > code {
+      font-size: 0.875em;
+    }
 
     h1,
     h2,
@@ -14,7 +43,7 @@
     }
 
     h3 {
-      @apply italic;
+      @apply font-semibold;
     }
 
     p,
@@ -80,6 +109,8 @@
 
     blockquote {
       @apply border-s-accent/80 wrap-break-word opacity-80;
+      font-style: normal; /* 한글 가짜 기울임 제거 */
+      quotes: none; /* prose 자동 따옴표 제거 */
     }
 
     details:not(.callout) {
